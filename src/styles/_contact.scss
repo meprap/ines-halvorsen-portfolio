@@ -1,0 +1,80 @@
+// Contact block and footer.
+
+@use 'tokens' as *;
+
+.contact {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 6rem $gutter;
+  background: $sea;
+  color: $paper;
+}
+
+.contact-ask {
+  font-size: 1.1rem;
+  max-width: 36ch;
+  opacity: 0.9;
+}
+
+.contact-link {
+  display: inline-block;
+  font-family: $serif;
+  font-size: $fs-contact;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  align-self: flex-start;
+
+  // The underline is a background gradient that grows on hover.
+  .underline {
+    background: linear-gradient($signal, $signal) no-repeat 0 92% / 0 0.08em;
+    transition: background-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  &:hover .underline,
+  &:focus-visible .underline {
+    background-size: 100% 0.08em;
+  }
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.magnetic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1rem;
+  background: transparent;
+  color: inherit;
+  will-change: transform;
+
+  &:hover {
+    background: $paper;
+    color: $sea;
+  }
+}
+
+footer {
+  padding: 1.5rem $gutter;
+  font-size: 0.85rem;
+  color: $muted;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

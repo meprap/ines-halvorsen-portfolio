@@ -1,0 +1,110 @@
+// Base element styles and the custom cursor.
+
+@use 'tokens' as *;
+
+:root {
+  --paper: #{$paper};
+  --ink: #{$ink};
+  --muted: #{$muted};
+  --signal: #{$signal};
+  --sand: #{$sand};
+  --sea: #{$sea};
+  --serif: #{$serif};
+  --sans: #{$sans};
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--sans);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Without JavaScript everything stays readable in a static layout.
+.no-js {
+  .work {
+    height: auto;
+    overflow: visible;
+  }
+
+  .track {
+    flex-direction: column;
+    width: auto;
+    height: auto;
+    padding: 4rem 1.25rem;
+  }
+
+  .project {
+    width: 100%;
+    margin-bottom: 4rem;
+  }
+}
+
+@include reduce-motion {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+// Custom cursor (pointer devices only; enabled by JS)
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--signal);
+  pointer-events: none;
+  z-index: 100;
+  mix-blend-mode: difference;
+  display: none;
+}
+
+.has-cursor {
+  &,
+  a,
+  button {
+    cursor: none;
+  }
+
+  .cursor {
+    display: block;
+  }
+}

@@ -1,0 +1,45 @@
+// About: a large serif statement whose words brighten on scroll,
+// followed by three facts.
+
+@use 'tokens' as *;
+
+.about {
+  padding: $section-space clamp(1.25rem, 8vw, 10rem);
+}
+
+.about p {
+  font-family: $serif;
+  font-size: $fs-statement;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+}
+
+.about .w {
+  opacity: 0.18;
+  display: inline-block;
+}
+
+.about-facts {
+  margin-top: clamp(3rem, 8vh, 6rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  border-top: 1px solid $ink;
+  padding-top: 2rem;
+
+  div {
+    font-size: 0.95rem;
+    color: $muted;
+  }
+
+  strong {
+    display: block;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: 2.6rem;
+    color: $ink;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+}

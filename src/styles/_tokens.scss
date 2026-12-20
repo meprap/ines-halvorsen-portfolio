@@ -1,0 +1,41 @@
+// Palette, type and layout tokens for the whole site.
+// Change a value here and every partial picks it up.
+
+$paper: #ECE7DC;
+$ink: #161513;
+$muted: #6B675E;
+$signal: #E8462A;
+$sand: #D6C9B0;
+$sea: #2F5D62;
+
+$serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+$sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// Breakpoints
+$bp-mobile: 720px;
+
+// Layout
+$gutter: clamp(1.25rem, 4vw, 3.5rem);
+$section-space: clamp(6rem, 18vh, 14rem);
+
+// Type scale
+$fs-hero: clamp(3.5rem, 13.5vw, 13rem);
+$fs-statement: clamp(2rem, 4.6vw, 4.6rem);
+$fs-marquee: clamp(2rem, 4.5vw, 4rem);
+$fs-project: clamp(2.2rem, 4.5vw, 4rem);
+$fs-contact: clamp(2.8rem, 9vw, 9rem);
+
+// Motion
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin reduce-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

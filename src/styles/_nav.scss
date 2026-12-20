@@ -1,0 +1,29 @@
+// Fixed top bar. Difference blend keeps it legible over paper, ink and sea.
+
+@use 'tokens' as *;
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem $gutter;
+  z-index: 10;
+  mix-blend-mode: difference;
+  color: $paper;
+  font-size: 0.95rem;
+
+  a {
+    text-decoration: none;
+  }
+
+  .logo {
+    font-family: $serif;
+    font-size: 1.35rem;
+
+    @include mobile {
+      font-size: 1.1rem;
+    }
+  }
+}

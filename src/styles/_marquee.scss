@@ -1,0 +1,30 @@
+// Services strip. Scroll velocity drives its speed in animations.js.
+
+@use 'tokens' as *;
+
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid $ink;
+  padding: 1.1rem 0;
+  background: $ink;
+  color: $paper;
+}
+
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  font-family: $serif;
+  font-size: $fs-marquee;
+  line-height: 1;
+  white-space: nowrap;
+
+  span {
+    padding-right: 0.6em;
+  }
+
+  i {
+    color: $signal;
+    font-style: normal;
+    padding-right: 0.6em;
+  }
+}
