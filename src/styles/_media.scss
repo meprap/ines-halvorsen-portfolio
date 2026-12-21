@@ -1,0 +1,104 @@
+// Reusable Media component styles.
+// Supports image, native video, YouTube, and Vimeo embeds in
+// inline aspect-ratio, hero background, and full-screen viewport layouts.
+
+@use 'tokens' as *;
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: $sand;
+  width: 100%;
+
+  &__item {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+
+    // Cover scaling for background/ambient 16:9 iframes (YouTube / Vimeo)
+    &--bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 177.78vh);
+      height: max(100%, 56.25vw);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba($paper, 0.88) 0%,
+      rgba($paper, 0.35) 55%,
+      rgba($paper, 0.15) 100%
+    );
+
+    &--dark {
+      background: linear-gradient(
+        to top,
+        rgba($ink, 0.7) 0%,
+        rgba($ink, 0.25) 50%,
+        rgba($ink, 0.15) 100%
+      );
+    }
+  }
+
+  &__caption {
+    position: absolute;
+    inset: auto $gutter clamp(2rem, 6vh, 4rem) $gutter;
+    z-index: 2;
+    color: $paper;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+
+    h2 {
+      font-family: $serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+    }
+
+    p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      max-width: 36ch;
+    }
+  }
+
+  // Layout: Hero background
+  &--hero {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: 0;
+
+    &.media--fullscreen {
+      height: 100%;
+      min-height: 100svh;
+    }
+  }
+
+  // Layout: Full-screen viewport
+  &--fullscreen {
+    width: 100%;
+    height: 100svh;
+    min-height: 520px;
+  }
+
+  // Aspect-ratio helpers for inline/card usage
+  &--16x9 { aspect-ratio: 16 / 9; }
+  &--4x3  { aspect-ratio: 4 / 3; }
+  &--1x1  { aspect-ratio: 1 / 1; }
+}

@@ -1,0 +1,321 @@
+// Styleguide page layout and component showcase styles.
+// Uses existing design tokens from _tokens.scss.
+
+@use 'tokens' as *;
+
+.sg {
+  padding: clamp(5rem, 12vh, 8rem) $gutter 6rem;
+  max-width: 1400px;
+  margin-inline: auto;
+
+  &__header {
+    padding-bottom: 3rem;
+    border-bottom: 1px solid $ink;
+    margin-bottom: 4rem;
+  }
+
+  &__eyebrow {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $muted;
+    margin-bottom: 1rem;
+  }
+
+  &__title {
+    font-family: $serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+
+    em {
+      font-style: italic;
+      color: $sea;
+    }
+  }
+
+  &__intro {
+    margin-top: 1.5rem;
+    max-width: 58ch;
+    color: $muted;
+  }
+
+  &__toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+
+    a {
+      padding: 0.45rem 1rem;
+      border: 1px solid rgba($ink, 0.25);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+      &:hover {
+        background: $ink;
+        color: $paper;
+        border-color: $ink;
+      }
+    }
+  }
+
+  &__section {
+    padding-block: 3.5rem;
+    border-bottom: 1px solid rgba($ink, 0.18);
+
+    &:last-of-type {
+      border-bottom: none;
+    }
+  }
+
+  &__section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+
+    h2 {
+      font-family: $serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    span {
+      font-size: 0.85rem;
+      color: $muted;
+      font-family: monospace;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  &__swatch {
+    border: 1px solid rgba($ink, 0.15);
+    background: rgba(#fff, 0.35);
+
+    &-color {
+      height: 110px;
+      border-bottom: 1px solid rgba($ink, 0.12);
+    }
+
+    &-meta {
+      padding: 1rem;
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+
+      strong {
+        font-weight: 500;
+      }
+
+      code {
+        font-size: 0.8rem;
+        color: $muted;
+      }
+    }
+  }
+
+  &__font-card {
+    padding: 2rem;
+    border: 1px solid rgba($ink, 0.18);
+    display: grid;
+    gap: 1rem;
+  }
+
+  &__font-sample {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+
+    &--serif { font-family: $serif; }
+    &--sans { font-family: $sans; }
+  }
+
+  &__type-list {
+    display: grid;
+    gap: 2rem;
+  }
+
+  &__type-row {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba($ink, 0.1);
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  &__type-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.82rem;
+    color: $muted;
+
+    code {
+      color: $ink;
+    }
+  }
+
+  &__surface {
+    padding: 2.5rem;
+    border: 1px solid rgba($ink, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+
+    &--sea {
+      background: $sea;
+      color: $paper;
+      border-color: $sea;
+    }
+
+    &--ink {
+      background: $ink;
+      color: $paper;
+      border-color: $ink;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.6rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    text-decoration: none;
+    font: inherit;
+    font-size: 0.95rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      background: $ink;
+      color: $paper;
+      border-color: $ink;
+    }
+
+    &--filled {
+      background: $ink;
+      color: $paper;
+      border-color: $ink;
+
+      &:hover {
+        background: $signal;
+        border-color: $signal;
+      }
+    }
+
+    &--signal {
+      background: $signal;
+      color: $paper;
+      border-color: $signal;
+
+      &:hover {
+        background: $ink;
+        border-color: $ink;
+      }
+    }
+  }
+
+  &__link-underline {
+    font-family: $serif;
+    font-size: 2rem;
+    text-decoration: none;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba($ink, 0.14);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 500;
+      color: $muted;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    code {
+      background: rgba($sand, 0.55);
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.85em;
+    }
+  }
+
+  &__demo-box {
+    padding: 1.75rem;
+    border: 1px solid rgba($ink, 0.16);
+    background: rgba($sand, 0.28);
+
+    strong {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: $muted;
+    }
+  }
+
+  &__marquee-wrap {
+    margin-top: 1.5rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  &__stagger-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+
+    > div {
+      padding: 1.25rem;
+      background: $sand;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  }
+
+  &__code {
+    margin-top: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: $ink;
+    color: $paper;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    line-height: 1.55;
+
+    code {
+      white-space: pre;
+      font-family: inherit;
+    }
+  }
+}

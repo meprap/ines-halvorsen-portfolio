@@ -53,21 +53,20 @@ a {
   white-space: nowrap;
 }
 
-// Without JavaScript everything stays readable in a static layout.
 .no-js {
   .work {
     height: auto;
     overflow: visible;
   }
 
-  .track {
+  .work__track {
     flex-direction: column;
     width: auto;
     height: auto;
     padding: 4rem 1.25rem;
   }
 
-  .project {
+  .work__project {
     width: 100%;
     margin-bottom: 4rem;
   }
@@ -88,23 +87,51 @@ a {
   left: 0;
   width: 12px;
   height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--signal);
+  color: var(--paper);
   pointer-events: none;
   z-index: 100;
   mix-blend-mode: difference;
   display: none;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.25s ease, height 0.25s ease, padding 0.25s ease, background-color 0.25s ease;
+
+  &__label {
+    display: none;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  &--media {
+    width: auto;
+    height: auto;
+    padding: 0.55rem 1.05rem;
+    background: var(--ink);
+    border: 1px solid rgba($paper, 0.28);
+    mix-blend-mode: normal;
+
+    .cursor__label {
+      display: block;
+    }
+  }
 }
 
 .has-cursor {
   &,
   a,
-  button {
+  button,
+  .media[data-media-state] {
     cursor: none;
   }
 
   .cursor {
-    display: block;
+    display: flex;
   }
 }

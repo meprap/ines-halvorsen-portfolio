@@ -9,18 +9,25 @@
   justify-content: flex-end;
   padding: 0 $gutter clamp(3rem, 8vh, 6rem);
   position: relative;
-}
 
-.hero-name {
-  font-family: $serif;
-  font-weight: 400;
-  font-size: $fs-hero;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  padding-bottom: 0.08em;
+  &__name {
+    position: relative;
+    z-index: 1;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: $fs-hero;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    padding-bottom: 0.08em;
+
+    em {
+      font-style: italic;
+      color: $sea;
+    }
+  }
 
   // Each word clips its own letters so they can slide up from behind the baseline.
-  .word {
+  &__word {
     display: inline-block;
     overflow: hidden;
     vertical-align: bottom;
@@ -28,63 +35,61 @@
     margin: 0 -0.06em -0.1em -0.02em;
   }
 
-  .ch {
+  &__char {
     display: inline-block;
     will-change: transform;
   }
 
-  em {
-    font-style: italic;
-    color: $sea;
-  }
-}
+  &__meta {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: end;
+    margin-top: clamp(2rem, 5vh, 3.5rem);
+    max-width: 100%;
 
-.hero-meta {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2rem;
-  align-items: end;
-  margin-top: clamp(2rem, 5vh, 3.5rem);
-  max-width: 100%;
-
-  @include mobile {
-    grid-template-columns: 1fr;
-  }
-}
-
-.hero-lede {
-  max-width: 34ch;
-  font-family: $serif;
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
-  line-height: 1.45;
-}
-
-.hero-sub {
-  color: $muted;
-  font-size: 0.95rem;
-  text-align: right;
-
-  span {
-    display: block;
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
   }
 
-  @include mobile {
-    text-align: left;
+  &__lede {
+    max-width: 34ch;
+    font-family: $serif;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+    line-height: 1.45;
   }
-}
 
-.sun {
-  position: absolute;
-  top: 18vh;
-  right: clamp(1.25rem, 8vw, 9rem);
-  width: clamp(120px, 22vw, 320px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: $signal;
-  transform-origin: center;
+  &__sub {
+    color: $muted;
+    font-size: 0.95rem;
+    text-align: right;
 
-  @include mobile {
-    top: 8vh;
-    opacity: 0.9;
+    span {
+      display: block;
+    }
+
+    @include mobile {
+      text-align: left;
+    }
+  }
+
+  &__sun {
+    position: absolute;
+    z-index: 1;
+    top: 18vh;
+    right: clamp(1.25rem, 8vw, 9rem);
+    width: clamp(120px, 22vw, 320px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: $signal;
+    transform-origin: center;
+
+    @include mobile {
+      top: 8vh;
+      opacity: 0.9;
+    }
   }
 }

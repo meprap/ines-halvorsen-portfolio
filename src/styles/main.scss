@@ -1,8 +1,12 @@
 // Entry stylesheet. Each partial imports the tokens it needs.
 @use 'base';
+@use 'loader';
 @use 'nav';
 @use 'hero';
 @use 'marquee';
 @use 'work';
 @use 'about';
 @use 'contact';
+@use 'reveal';
+@use 'media';
+@use 'styleguide';

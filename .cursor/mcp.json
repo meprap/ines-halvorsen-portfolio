@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "jetro": {
+      "type": "stdio",
+      "command": "/Users/pradipshrestha/.jetro/runtime/node-darwin-arm64",
+      "args": [
+        "/Users/pradipshrestha/.jetro/mcp-server/index.js"
+      ],
+      "env": {
+        "JET_WORKSPACE": "/Users/pradipshrestha/Desktop/AI Project/Claude",
+        "JET_API_URL": "https://api.jetro.ai",
+        "PATH": "/Users/pradipshrestha/.jetro/runtime:/Users/pradipshrestha/.local/bin:/Users/pradipshrestha/.opencode/bin:/Users/pradipshrestha/.antigravity-ide/antigravity-ide/bin:/Users/pradipshrestha/.antigravity/antigravity/bin:/Users/pradipshrestha/.antigravity/antigravity/bin:/Users/pradipshrestha/.codeium/windsurf/bin:/Users/pradipshrestha/.nvm/versions/node/v14.16.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin"
+      }
+    }
+  }
+}

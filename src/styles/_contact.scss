@@ -3,6 +3,8 @@
 @use 'tokens' as *;
 
 .contact {
+  position: relative;
+  overflow: hidden;
   min-height: 90vh;
   display: flex;
   flex-direction: column;
@@ -11,61 +13,75 @@
   padding: 6rem $gutter;
   background: $sea;
   color: $paper;
-}
 
-.contact-ask {
-  font-size: 1.1rem;
-  max-width: 36ch;
-  opacity: 0.9;
-}
+  > *:not(.contact__canvas) {
+    position: relative;
+    z-index: 1;
+  }
 
-.contact-link {
-  display: inline-block;
-  font-family: $serif;
-  font-size: $fs-contact;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  text-decoration: none;
-  align-self: flex-start;
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  &__ask {
+    font-size: 1.1rem;
+    max-width: 36ch;
+    opacity: 0.9;
+  }
+
+  &__link {
+    display: inline-block;
+    font-family: $serif;
+    font-size: $fs-contact;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    align-self: flex-start;
+  }
 
   // The underline is a background gradient that grows on hover.
-  .underline {
+  &__underline {
     background: linear-gradient($signal, $signal) no-repeat 0 92% / 0 0.08em;
     transition: background-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  &:hover .underline,
-  &:focus-visible .underline {
+  &__link:hover &__underline,
+  &__link:focus-visible &__underline {
     background-size: 100% 0.08em;
   }
-}
 
-.contact-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 3rem;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.95rem;
-  opacity: 0.85;
-}
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
 
-.magnetic {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 1.6rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 1rem;
-  background: transparent;
-  color: inherit;
-  will-change: transform;
+  &__magnetic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.6rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 1rem;
+    background: transparent;
+    color: inherit;
+    will-change: transform;
 
-  &:hover {
-    background: $paper;
-    color: $sea;
+    &:hover {
+      background: $paper;
+      color: $sea;
+    }
   }
 }
 

@@ -1,4 +1,5 @@
-// Fixed top bar. Difference blend keeps it legible over paper, ink and sea.
+// Fixed top bar. Transparent with difference blend at the top of the page,
+// gains a frosted paper background when scrolled, and slides away on scroll down.
 
 @use 'tokens' as *;
 
@@ -12,13 +13,34 @@
   z-index: 10;
   mix-blend-mode: difference;
   color: $paper;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
   font-size: 0.95rem;
+  will-change: transform;
+  transition:
+    transform 0.45s $ease-out-expo,
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
 
-  a {
+  &--scrolled {
+    mix-blend-mode: normal;
+    color: $ink;
+    background-color: rgba($paper, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba($ink, 0.08);
+  }
+
+  &--hidden {
+    transform: translateY(-100%);
+  }
+
+  &__link {
     text-decoration: none;
   }
 
-  .logo {
+  &__logo {
     font-family: $serif;
     font-size: 1.35rem;
 

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Styleguide — Ines Halvorsen Design System</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/styleguide.js"></script>
+</head>
+<body class="no-js">
+
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav__logo" href="./index.html">Ines H.</a>
+  <a class="nav__link" href="./index.html">Back to portfolio</a>
+</header>
+
+<main class="sg" id="top">
+
+  <header class="sg__header">
+    <p class="sg__eyebrow">Design System &amp; Component Reference</p>
+    <h1 class="sg__title">Visual <em>Styleguide</em></h1>
+    <p class="sg__intro">
+      Tokens, typography, color palette, interactive links &amp; buttons, reusable CSS classes, and scroll-driven JavaScript modules powering the site.
+    </p>
+    <nav class="sg__toc" aria-label="Styleguide sections">
+      <a href="#colors">Colors</a>
+      <a href="#fonts">Font Families</a>
+      <a href="#typography">Type Scale</a>
+      <a href="#buttons">Buttons &amp; Links</a>
+      <a href="#components">Components</a>
+      <a href="#media">Media</a>
+      <a href="#reveals">Scroll Reveals</a>
+      <a href="#classes">Classes &amp; Tokens</a>
+    </nav>
+  </header>
+
+  <!-- 1. COLORS -->
+  <section class="sg__section" id="colors">
+    <div class="sg__section-head">
+      <h2>Color Palette</h2>
+      <span>src/styles/_tokens.scss</span>
+    </div>
+    <div class="sg__grid">
+      <div class="sg__swatch">
+        <div class="sg__swatch-color" style="background: #ECE7DC;"></div>
+        <div class="sg__swatch-meta">
+          <strong>Paper</strong>
+          <code>$paper / var(--paper)</code>
+          <code>#ECE7DC</code>
+          <span>Primary background &amp; light ink</span>
+        </div>
+      </div>
+      <div class="sg__swatch">
+        <div class="sg__swatch-color" style="background: #161513;"></div>
+        <div class="sg__swatch-meta">
+          <strong>Ink</strong>
+          <code>$ink / var(--ink)</code>
+          <code>#161513</code>
+          <span>Primary text, borders, marquee bg</span>
+        </div>
+      </div>
+      <div class="sg__swatch">
+        <div class="sg__swatch-color" style="background: #6B675E;"></div>
+        <div class="sg__swatch-meta">
+          <strong>Muted</strong>
+          <code>$muted / var(--muted)</code>
+          <code>#6B675E</code>
+          <span>Secondary copy, captions, footer</span>
+        </div>
+      </div>
+      <div class="sg__swatch">
+        <div class="sg__swatch-color" style="background: #E8462A;"></div>
+        <div class="sg__swatch-meta">
+          <strong>Signal</strong>
+          <code>$signal / var(--signal)</code>
+          <code>#E8462A</code>
+          <span>Accent, focus ring, underline, shapes</span>
+        </div>
+      </div>
+      <div class="sg__swatch">
+        <div class="sg__swatch-color" style="background: #D6C9B0;"></div>
+        <div class="sg__swatch-meta">
+          <strong>Sand</strong>
+          <code>$sand / var(--sand)</code>
+          <code>#D6C9B0</code>
+          <span>Card surface &amp; project visual backdrop</span>
+        </div>
+      </div>
+      <div class="sg__swatch">
+        <div class="sg__swatch-color" style="background: #2F5D62;"></div>
+        <div class="sg__swatch-meta">
+          <strong>Sea</strong>
+          <code>$sea / var(--sea)</code>
+          <code>#2F5D62</code>
+          <span>Contact section bg &amp; italic accent</span>
+        </div>
+      </div>
+    </div>
+
+    <pre class="sg__code"><code>// SCSS (import tokens in any partial)
+@use 'tokens' as *;
+.card { background: $paper; color: $ink; border: 1px solid $sand; }
+
+// CSS Custom Properties
+.card { background: var(--paper); color: var(--ink); }</code></pre>
+  </section>
+
+  <!-- 2. FONT FAMILIES -->
+  <section class="sg__section" id="fonts">
+    <div class="sg__section-head">
+      <h2>Font Families</h2>
+      <span>$serif &amp; $sans</span>
+    </div>
+    <div class="sg__grid">
+      <div class="sg__font-card">
+        <p class="sg__font-sample sg__font-sample--serif">Instrument Serif &amp; <em>Italic</em></p>
+        <code>$serif / var(--serif)</code>
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          "Instrument Serif", Georgia, "Times New Roman", serif — Used for hero display, section statements, project titles, marquee, and logo.
+        </p>
+      </div>
+      <div class="sg__font-card">
+        <p class="sg__font-sample sg__font-sample--sans">IBM Plex Sans <strong>500</strong></p>
+        <code>$sans / var(--sans)</code>
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif — Weights 400 &amp; 500. Used for body copy, navigation, descriptions, and UI controls.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TYPOGRAPHY & SCALE -->
+  <section class="sg__section" id="typography">
+    <div class="sg__section-head">
+      <h2>Type Scale</h2>
+      <span>Fluid clamp() tokens</span>
+    </div>
+    <div class="sg__type-list">
+      <div class="sg__type-row">
+        <div class="sg__type-meta">
+          <code>$fs-hero</code>
+          <span>clamp(3.5rem, 13.5vw, 13rem)</span>
+          <span>Instrument Serif · 400 · lh 0.92</span>
+        </div>
+        <p style="font-family: var(--serif); font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.92; letter-spacing: -0.035em;">
+          Ines <em style="font-style: italic; color: var(--sea);">Halvorsen</em>
+        </p>
+      </div>
+
+      <div class="sg__type-row">
+        <div class="sg__type-meta">
+          <code>$fs-statement</code>
+          <span>clamp(2rem, 4.6vw, 4.6rem)</span>
+          <span>Instrument Serif · 400 · lh 1.12</span>
+        </div>
+        <p class="about__text">
+          Most of my work starts with type and ends with motion.
+        </p>
+      </div>
+
+      <div class="sg__type-row">
+        <div class="sg__type-meta">
+          <code>$fs-project</code> / <code>.work__title</code>
+          <span>clamp(2.2rem, 4.5vw, 4rem)</span>
+          <span>Instrument Serif · 400 · lh 1</span>
+        </div>
+        <p class="work__title">Lumen Type Foundry</p>
+      </div>
+
+      <div class="sg__type-row">
+        <div class="sg__type-meta">
+          <code>Body</code>
+          <span>clamp(1rem, 0.95rem + 0.2vw, 1.125rem)</span>
+          <span>IBM Plex Sans · 400 · lh 1.6</span>
+        </div>
+        <p style="max-width: 56ch;">
+          I make things move with intention. Type, motion, and interface work for studios that care how it feels.
+        </p>
+      </div>
+
+      <div class="sg__type-row">
+        <div class="sg__type-meta">
+          <code>Caption / Meta</code>
+          <span>0.85rem – 0.95rem</span>
+          <span>IBM Plex Sans · 400/500 · color: $muted</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          Motion and type designer — Based in Oslo, working worldwide
+        </p>
+      </div>
+    </div>
+
+    <pre class="sg__code"><code>// SCSS Type Tokens
+.heading { font-family: $serif; font-size: $fs-statement; line-height: 1.12; }
+.caption { font-family: $sans; font-size: 0.9rem; color: $muted; }</code></pre>
+  </section>
+
+  <!-- 4. BUTTONS & LINKS -->
+  <section class="sg__section" id="buttons">
+    <div class="sg__section-head">
+      <h2>Buttons &amp; Links</h2>
+      <span>Interactive states &amp; magnetic hover</span>
+    </div>
+
+    <div class="sg__type-list">
+      <div class="sg__surface">
+        <button class="sg__btn" type="button" data-magnetic>Magnetic Pill</button>
+        <button class="sg__btn sg__btn--filled" type="button" data-magnetic>Primary Filled</button>
+        <button class="sg__btn sg__btn--signal" type="button">Signal Accent</button>
+        <a class="sg__link-underline" href="#buttons">
+          <span class="contact__underline">Animated Underline Link</span>
+        </a>
+      </div>
+
+      <div class="sg__surface sg__surface--sea">
+        <a class="contact__magnetic" href="#buttons">Sea Surface Magnetic (.contact__magnetic)</a>
+        <a class="sg__link-underline" href="#buttons">
+          <span class="contact__underline">hello@inesh.example</span>
+        </a>
+      </div>
+    </div>
+
+    <pre class="sg__code"><code>&lt;!-- Buttons &amp; Magnetic Pill --&gt;
+&lt;button class="sg__btn" type="button" data-magnetic&gt;Magnetic Pill&lt;/button&gt;
+&lt;button class="sg__btn sg__btn--filled" type="button" data-magnetic&gt;Primary Filled&lt;/button&gt;
+&lt;button class="sg__btn sg__btn--signal" type="button"&gt;Signal Accent&lt;/button&gt;
+&lt;a class="contact__magnetic" href="#top"&gt;Back to top&lt;/a&gt;
+
+&lt;!-- Animated Underline Link --&gt;
+&lt;a class="contact__link" href="mailto:hello@inesh.example"&gt;
+  &lt;span class="contact__underline"&gt;hello@inesh.example&lt;/span&gt;
+&lt;/a&gt;
+
+// JS
+import { initMagnetic } from './effects/magnetic.js';
+const destroyMagnetic = initMagnetic('.contact__magnetic, [data-magnetic]');</code></pre>
+  </section>
+
+  <!-- 5. REUSABLE COMPONENTS -->
+  <section class="sg__section" id="components">
+    <div class="sg__section-head">
+      <h2>Reusable Components</h2>
+      <span>Marquee, Facts, Project Card</span>
+    </div>
+
+    <div class="sg__marquee-wrap">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__inner">
+          <span class="marquee__item">Type systems</span><i class="marquee__separator">&#9679;</i><span class="marquee__item">Motion identity</span><i class="marquee__separator">&#9679;</i><span class="marquee__item">Interface craft</span><i class="marquee__separator">&#9679;</i><span class="marquee__item">Editorial motion</span><i class="marquee__separator">&#9679;</i>
+          <span class="marquee__item">Type systems</span><i class="marquee__separator">&#9679;</i><span class="marquee__item">Motion identity</span><i class="marquee__separator">&#9679;</i><span class="marquee__item">Interface craft</span><i class="marquee__separator">&#9679;</i><span class="marquee__item">Editorial motion</span><i class="marquee__separator">&#9679;</i>
+        </div>
+      </div>
+    </div>
+
+    <div class="about__facts" style="margin-top: 2.5rem;">
+      <div class="about__item"><strong class="about__number">11</strong>Years in practice</div>
+      <div class="about__item"><strong class="about__number">40+</strong>Studios and brands</div>
+      <div class="about__item"><strong class="about__number">3</strong>Typefaces released</div>
+    </div>
+
+    <div style="margin-top: 3rem; max-width: 520px;">
+      <article class="work__project" style="width: 100%;">
+        <div class="work__visual">
+          <div class="work__shape work__shape--s1-a"></div>
+          <div class="work__shape work__shape--s1-b"></div>
+        </div>
+        <h3 class="work__title">Project Card (.work__project)</h3>
+        <p class="work__desc"><span>4:3 visual container with geometric shapes and metadata row.</span><strong>2026</strong></p>
+      </article>
+    </div>
+
+    <pre class="sg__code"><code>&lt;!-- Velocity Marquee (pauses off-screen) --&gt;
+&lt;div class="marquee" aria-hidden="true"&gt;
+  &lt;div class="marquee__inner"&gt;
+    &lt;span class="marquee__item"&gt;Type systems&lt;/span&gt;&lt;i class="marquee__separator"&gt;&amp;#9679;&lt;/i&gt;
+    &lt;!-- duplicate items for seamless loop --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script type="module"&gt;
+  import { initMarquee } from './effects/marquee.js';
+  initMarquee('.marquee__inner', { duration: 24, maxBoost: 5 });
+&lt;/script&gt;
+
+&lt;!-- Facts Grid --&gt;
+&lt;div class="about__facts"&gt;
+  &lt;div class="about__item"&gt;&lt;strong class="about__number"&gt;11&lt;/strong&gt;Years in practice&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Work Project Card --&gt;
+&lt;article class="work__project"&gt;
+  &lt;div class="work__visual"&gt;
+    &lt;div class="media media--4x3" data-media-type="image" data-media-src="./images/photo.jpg" data-media-alt="..."&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;h2 class="work__title"&gt;Project Title&lt;/h2&gt;
+  &lt;p class="work__desc"&gt;&lt;span&gt;Short description.&lt;/span&gt;&lt;strong&gt;2026&lt;/strong&gt;&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+  </section>
+
+  <!-- 6. MEDIA COMPONENT -->
+  <section class="sg__section" id="media">
+    <div class="sg__section-head">
+      <h2>Media Component</h2>
+      <span>src/components/media.js &amp; _media.scss</span>
+    </div>
+
+    <div class="sg__grid">
+      <div class="sg__demo-box">
+        <strong>Image (<code>data-media-type="image"</code>)</strong>
+        <div class="media media--16x9" data-media-type="image" data-media-src="./images/hero-bg.svg" data-media-alt="Editorial gradient backdrop" style="margin-top: 0.75rem;"></div>
+      </div>
+
+      <div class="sg__demo-box">
+        <strong>YouTube (<code>data-media-type="youtube"</code>)</strong>
+        <div class="media media--16x9" data-media-type="youtube" data-media-src="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-media-controls="true" data-media-lazy="true" data-media-title="YouTube sample" style="margin-top: 0.75rem;"></div>
+      </div>
+
+      <div class="sg__demo-box">
+        <strong>Vimeo (<code>data-media-type="vimeo"</code>)</strong>
+        <div class="media media--16x9" data-media-type="vimeo" data-media-src="https://vimeo.com/76979871" data-media-controls="true" data-media-lazy="true" data-media-title="Vimeo sample" style="margin-top: 0.75rem;"></div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.25rem; font-size: 0.9rem; color: var(--muted);">
+      Also supports native <code>data-media-type="video"</code> (MP4/WebM/OGG with <code>data-media-poster</code>), <code>.media--hero</code> for hero backgrounds, and <code>.media--fullscreen</code> for 100svh full-viewport embeds.
+    </p>
+
+    <pre class="sg__code"><code>&lt;!-- 1. Image (4:3 card) --&gt;
+&lt;div class="media media--4x3" data-media-type="image" data-media-src="./images/photo.jpg" data-media-alt="Description" data-media-lazy="true"&gt;&lt;/div&gt;
+
+&lt;!-- 2. Native Video --&gt;
+&lt;div class="media media--16x9" data-media-type="video" data-media-src="./video/reel.mp4" data-media-poster="./images/poster.jpg" data-media-autoplay="true" data-media-muted="true" data-media-loop="true"&gt;&lt;/div&gt;
+
+&lt;!-- 3. Hero Full-Screen Vimeo Background --&gt;
+&lt;div class="media media--hero media--fullscreen" data-media-type="vimeo" data-media-src="https://player.vimeo.com/video/1204936018?autopause=0&amp;player_id=0&amp;app_id=58479" data-media-autoplay="true" data-media-muted="true" data-media-loop="true" data-media-controls="false" data-media-title="Showreel"&gt;
+  &lt;div class="media__overlay"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 4. Full-Screen Viewport YouTube Showcase --&gt;
+&lt;div class="media media--fullscreen" data-media-type="youtube" data-media-src="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-media-autoplay="true" data-media-lazy="true" data-media-title="Showreel"&gt;
+  &lt;div class="media__overlay media__overlay--dark"&gt;&lt;/div&gt;
+  &lt;div class="media__caption"&gt;&lt;h2&gt;Showreel&lt;/h2&gt;&lt;p&gt;Caption&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+// JS
+import { initMedia } from './components/media.js';
+const destroyMedia = initMedia();</code></pre>
+  </section>
+
+  <!-- 7. SCROLL REVEALS -->
+  <section class="sg__section" id="reveals">
+    <div class="sg__section-head">
+      <h2>Scroll Reveal System</h2>
+      <span>src/reveal.js &amp; _reveal.scss</span>
+    </div>
+
+    <div class="sg__grid">
+      <div class="sg__demo-box reveal reveal--fade">
+        <strong>.reveal.reveal--fade</strong>
+        <p>Opacity transition via IntersectionObserver.</p>
+      </div>
+      <div class="sg__demo-box reveal reveal--slide-up">
+        <strong>.reveal.reveal--slide-up</strong>
+        <p>Slides up 40px and fades in on scroll.</p>
+      </div>
+      <div class="sg__demo-box reveal reveal--scale">
+        <strong>.reveal.reveal--scale</strong>
+        <p>Scales from 0.85 to 1 on entry.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 2.5rem;">
+      <p class="about__text reveal reveal--words" data-reveal-scrub="true">
+        Words scrub smoothly in and out as you scroll past this statement.
+      </p>
+    </div>
+
+    <div class="sg__stagger-demo reveal reveal--stagger-children" style="margin-top: 2.5rem;">
+      <div>Stagger 1</div>
+      <div>Stagger 2</div>
+      <div>Stagger 3</div>
+      <div>Stagger 4</div>
+    </div>
+
+    <pre class="sg__code"><code>&lt;!-- Discrete reveal (IntersectionObserver, plays on enter, reverses on leave) --&gt;
+&lt;div class="reveal reveal--slide-up reveal--delay-1"&gt;...&lt;/div&gt;
+&lt;div class="reveal reveal--scale" data-reveal-once="true"&gt;...&lt;/div&gt;
+
+&lt;!-- Scroll-scrubbed word reveal --&gt;
+&lt;p class="about__text reveal reveal--words" data-reveal-scrub="true"&gt;...&lt;/p&gt;
+
+&lt;!-- Staggered direct children --&gt;
+&lt;div class="reveal reveal--stagger-children" data-reveal-stagger="0.08"&gt;...&lt;/div&gt;
+
+// JS
+import { initReveals } from './reveal.js';
+const destroyReveals = initReveals();</code></pre>
+  </section>
+
+  <!-- 7. CLASSES & TOKENS REFERENCE -->
+  <section class="sg__section" id="classes">
+    <div class="sg__section-head">
+      <h2>Classes, Attributes &amp; JS Modules</h2>
+      <span>Quick Reference</span>
+    </div>
+
+    <table class="sg__table">
+      <thead>
+        <tr>
+          <th>Class / Attribute / Module</th>
+          <th>Purpose</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.reveal</code> + <code>--fade</code>, <code>--slide-up</code>, <code>--slide-down</code>, <code>--slide-left</code>, <code>--slide-right</code>, <code>--scale</code></td>
+          <td>Discrete scroll-triggered entrance &amp; reverse-on-exit via <code>IntersectionObserver</code></td>
+          <td><code>src/reveal.js</code>, <code>_reveal.scss</code></td>
+        </tr>
+        <tr>
+          <td><code>.reveal--words</code>, <code>.reveal--chars</code>, <code>.reveal--stagger-children</code></td>
+          <td>Splits text into word/char spans or staggers direct children</td>
+          <td><code>src/reveal.js</code>, <code>_reveal.scss</code></td>
+        </tr>
+        <tr>
+          <td><code>data-reveal-scrub="true"</code>, <code>data-reveal-once</code>, <code>data-reveal-delay</code>, <code>data-reveal-duration</code>, <code>data-reveal-stagger</code></td>
+          <td>Per-element overrides for scrub, once, timing, and stagger</td>
+          <td><code>src/reveal.js</code></td>
+        </tr>
+        <tr>
+          <td><code>.reveal--delay-1..5</code>, <code>.reveal--duration-fast / -slow</code></td>
+          <td>CSS custom property presets for reveal delay &amp; duration</td>
+          <td><code>src/styles/_reveal.scss</code></td>
+        </tr>
+        <tr>
+          <td><code>initMarquee(selector, opts)</code></td>
+          <td>Velocity-reactive marquee that pauses off-screen &amp; when tab is hidden</td>
+          <td><code>src/effects/marquee.js</code></td>
+        </tr>
+        <tr>
+          <td><code>initMagnetic(selector, opts)</code></td>
+          <td>Pointer-following magnetic hover with elastic return</td>
+          <td><code>src/effects/magnetic.js</code></td>
+        </tr>
+        <tr>
+          <td><code>initCustomCursor(selector, opts)</code></td>
+          <td>Lagging custom cursor dot for fine-pointer devices</td>
+          <td><code>src/effects/cursor.js</code></td>
+        </tr>
+        <tr>
+          <td><code>createObserver(opts)</code>, <code>debounce</code>, <code>throttle</code></td>
+          <td>Shared observer &amp; performance utilities</td>
+          <td><code>src/utils/observer.js</code>, <code>performance.js</code></td>
+        </tr>
+        <tr>
+          <td><code>.sr-only</code>, <code>.no-js</code>, <code>$bp-mobile (720px)</code></td>
+          <td>Screen-reader-only text, no-JS fallback, mobile breakpoint mixin</td>
+          <td><code>_base.scss</code>, <code>_tokens.scss</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <span>Design System Styleguide</span>
+  <span>Instrument Serif &amp; IBM Plex Sans</span>
+</footer>
+
+</body>
+</html>
